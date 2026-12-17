@@ -39,3 +39,110 @@ Además de <View> y <Text>, React Native incluye varios componentes principales 
 | `<FlatList>` | Lista / Tabla | Renderizar listas largas de datos de forma eficiente (solo dibuja lo que se ve en pantalla). |
 | `<Switch>` | `<input type="checkbox">` | Un interruptor de encendido/apagado nativo. |
 | `<Modal>` | Ventana emergente | Mostrar contenido por encima de la pantalla actual. |
+
+Aquí tienes un resumen completo en formato **Markdown** que puedes copiar y guardar como tu guía de referencia rápida de React Native:
+
+```markdown
+# Guía Rápida de Componentes Principales en React Native
+
+Todos estos componentes se importan desde `'react-native'`:
+
+```javascript
+import {
+  View,
+  Text,
+  Image,
+  TextInput,
+  ScrollView,
+  Pressable,
+  Button,
+  FlatList,
+  Switch,
+  Modal,
+} from 'react-native';
+
+```
+
+---
+
+## 1. Tabla Resumen
+
+| Componente | Equivalente Web | Prop principal / Evento | Uso principal |
+| --- | --- | --- | --- |
+| `<View>` | `<div>` | `style` | Contenedor para agrupar y ordenar elementos (layout). |
+| `<Text>` | `<p>`, `<h1>`, `<span>` | `style` | Mostrar texto (**obligatorio** para cualquier texto). |
+| `<Image>` | `<img>` | `source` | Mostrar imágenes locales (`require`) o de URL (`{ uri }`). |
+| `<TextInput>` | `<input>` | `value`, `onChangeText` | Capturar texto o números del usuario. |
+| `<ScrollView>` | `<div>` con scroll | `contentContainerStyle` | Contenedor desplazable para contenido largo. |
+| `<Pressable>` | `<button>` / `<a>` | `onPress` | Área táctil personalizable para botones o tarjetas. |
+| `<Button>` | `<button>` | `title`, `onPress` | Botón básico con estilo nativo predefinido. |
+| `<FlatList>` | Lista / Tabla | `data`, `renderItem`, `keyExtractor` | Renderizar listas largas de forma eficiente. |
+| `<Switch>` | `<input type="checkbox">` | `value`, `onValueChange` | Interruptor booleano (`true` / `false`). |
+| `<Modal>` | Ventana emergente | `visible`, `transparent` | Mostrar una vista por encima de la pantalla actual. |
+
+---
+
+## 2. Cómo obtener valores y operar con ellos
+
+En React Native, los componentes se controlan con `useState`:
+
+```javascript
+const [valor, setValor] = useState(valorInicial);
+
+```
+
+* **Texto (`<TextInput>`)**: siempre entrega un `string`. Usa `Number(texto)` o `parseFloat(texto)` para operar con números.
+```jsx
+<TextInput keyboardType="numeric" onChangeText="{(t)" value="{texto}"> setTexto(t)}
+/>
+
+```
+
+
+* **Botones (`<Pressable>` / `<Button>`)**: usan `onPress` (en lugar de `onClick`). Pasa la función sin paréntesis o usando una función flecha.
+```jsx
+<Pressable onPress="{miFuncion}">
+  <Text>Calcular</Text>
+</Pressable>
+
+```
+
+
+* **Booleanos (`<Switch>`)**: `onValueChange` entrega directamente `true` o `false`.
+```jsx
+<Switch onValueChange="{setActivo}" value="{activo}"/>
+
+```
+
+
+* **Listas (`<FlatList>`)**: nunca uses `.push()`. Crea un nuevo arreglo:
+* **Agregar:** `setLista(prev => [...prev, nuevoItem])`
+* **Eliminar:** `setLista(prev => prev.filter(item => item.id !== id))`
+* **Sumar:** `lista.reduce((acc, item) => acc + item.valor, 0)`
+
+
+* **Ventanas (`<Modal>`)**: se abre y cierra cambiando un estado booleano en `visible={modalVisible}`.
+* **Imágenes (`<Image>`)**: para URLs siempre define `width` y `height` en `style`.
+```jsx
+<Image 'https://...' 100 100, height: source="{{" style="{{" uri: width: }}/>
+
+```
+
+
+
+---
+
+## 3. Reglas clave de sintaxis (JSX)
+
+* **Mayúscula inicial**: todos los componentes empiezan con mayúscula (`<View>`, `<Text>`).
+* **Comentarios**:
+* Fuera del `return` (lógica JS / estilos): `//` o `/* ... */`
+* Dentro del `return` (JSX): `{/* comentario */}`
+
+
+* **Estilos**: se escriben en **camelCase** (`backgroundColor`, `fontSize`, `borderRadius`) en lugar de `background-color`.
+* **Callbacks**: `onPress={funcion}` pasa la referencia; `onPress={funcion()}` la ejecuta de inmediato.
+
+```
+
+```

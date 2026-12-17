@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, StyleSheet, Text, TextInput, View, Image } from 'react-native';
 import {useState} from 'react';
 
 export default function App() {
@@ -21,8 +21,19 @@ export default function App() {
     };
   }
 
+  const frutas = [
+  { id: '1', nombre: 'Manzana' },
+  { id: '2', nombre: 'Plátano' },
+  { id: '3', nombre: 'Naranja' },
+];
+
   return (
     <View style={styles.container}>
+      <Image 
+        source={{uri:"https://images.timesnownews.com/thumb/msid-156554817,thumbsize-871192,width-1280,height-720,resizemode-75/156554817.jpg"}}
+        style = {{width:60, height:60}}
+    
+      />
       <Text style={styles.text}>Ingrese un valor</Text>
       <StatusBar style="auto" />
       <TextInput
@@ -34,6 +45,14 @@ export default function App() {
       />
       {/*<Text>{multi2()}</Text>*/}
       <Text>{result}</Text>
+
+      <FlatList
+        data={frutas}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <Text style={{ padding: 12, fontSize: 16 }}>{item.nombre}</Text>
+        )}
+        />
     </View>
   );
 }
