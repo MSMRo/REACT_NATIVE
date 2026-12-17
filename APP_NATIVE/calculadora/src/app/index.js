@@ -5,7 +5,7 @@ export function App2(){
 
 
     return(
-        <View>
+        <View style={styles.main}>
             <Image
                 source={{uri: "https://images.timesnownews.com/thumb/msid-156554817,thumbsize-871192,width-1280,height-720,resizemode-75/156554817.jpg"}}
                 style={styles.img}
@@ -19,15 +19,18 @@ export function App2(){
 }
 
 const styles= StyleSheet.create({
+    main:{
+        backgroundColor: "rgb(84, 231, 145)"
+    },
     img:{
         width:360, 
         height:360,
     },
     text: {
         alignContent:"center",
-        justifyContent: true, 
+        textAlign: "center",
         fontSize:30,
-        backgroundColor: 'rgb(0, 212, 212)',
-        color: 'rgb(100,50,0)'
+        backgroundColor: 'rgb(122, 161, 161)',
+        color: 'rgb(56, 11, 219)'
     },
 });
