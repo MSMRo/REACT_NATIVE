@@ -10,7 +10,8 @@ $ npm run web # npm start
 # Otra forma
 $ npx create-expo-app mi-app-en-blanco --template blank
 $ cd mi-app-en-blanco
-$ npx expo start
+$ npx expo install react-dom react-native-web @expo/metro-runtime
+$ npx expo start  # npx expo start --web  # npm run web
 ```
 
 [VIDEO](https://www.youtube.com/watch?v=U23lNFm_J70&t=5588s)
