@@ -22,7 +22,10 @@ function App() {
       const expression = display.replace(/x/g, '*').replace(/%/g, '/');
       // eslint-disable-next-line no-eval
       const result = eval(expression);
-      setDisplay(String(result));
+
+      const formatted = Number(result.toFixed(6));
+
+      setDisplay(String(formatted));
     } catch {
       setDisplay('Error');
     }
